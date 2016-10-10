@@ -4,17 +4,17 @@ Making changes to the model is very important whenever we want to change our dat
 
 This creates a new migration file where you can start making changes. The file will look something like this.
 
-  class CreateSoundBytes < ActiveRecord::Migration
-    def change
-      create_table :sound_bytes do |t|
-        t.integer :sb_id
-        t.string :mp3_file
-        t.string :user_id
+    class CreateSoundBytes < ActiveRecord::Migration
+      def change
+        create_table :sound_bytes do |t|
+          t.integer :sb_id
+          t.string :mp3_file
+          t.string :user_id
 
-        t.timestamps null: false
+          t.timestamps null: false
+        end
       end
     end
-  end
 
 Inside the "create_table" function, we define the initial field data types we want and then their names.
 
@@ -30,11 +30,11 @@ Once you have created your table, it is possible to make changes and add more fi
 
 "rails generate migration add_{type}_to{table}" where {type} is the data type we want to add and {table} is the table name. We can add as many columns of this type to the corresponding table. To do this, let's look at an example of adding fields to the Users table.
 
-  class AddStringToUsers < ActiveRecord::Migration
-    def change
+    class AddStringToUsers < ActiveRecord::Migration
+      def change
         add_column :users, :user_id, :string
+      end
     end
-  end
 
 As we can see, the add_column line allows us to add fields following the {table}, {field}, {type} format where {table} is the table name, {field} is the field name, and {type} is the data type. In this case, the {table} is users, {field} is user_id, and {type} is string.
 
